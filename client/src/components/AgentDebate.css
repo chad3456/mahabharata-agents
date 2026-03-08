@@ -1,0 +1,384 @@
+.agent-debate {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: radial-gradient(ellipse at top, #1a0a00 0%, #0d0500 60%);
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────── */
+.debate-header {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid rgba(184, 134, 11, 0.3);
+  flex-shrink: 0;
+}
+
+.debate-char-header {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--char-accent) 12%, #1a0800),
+    rgba(0,0,0,0.2)
+  );
+}
+
+.debate-char-header.right {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  background: linear-gradient(
+    225deg,
+    color-mix(in srgb, var(--char-accent) 12%, #1a0800),
+    rgba(0,0,0,0.2)
+  );
+}
+
+.dch-avatar {
+  font-size: 36px;
+  filter: drop-shadow(0 0 8px rgba(255,215,0,0.3));
+}
+
+.dch-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.right-info {
+  text-align: right;
+}
+
+.dch-sanskrit {
+  font-family: 'Noto Serif', serif;
+  font-size: 14px;
+  color: var(--char-accent);
+  letter-spacing: 2px;
+}
+
+.dch-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 12px;
+  color: #FFF8DC;
+  letter-spacing: 2px;
+}
+
+.dch-title {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  color: rgba(255, 248, 220, 0.45);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.debate-vs-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: rgba(0,0,0,0.4);
+  border-left: 1px solid rgba(184,134,11,0.2);
+  border-right: 1px solid rgba(184,134,11,0.2);
+  gap: 4px;
+}
+
+.dvs-symbol { font-size: 24px; }
+
+.dvs-text {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  color: rgba(184, 134, 11, 0.6);
+  letter-spacing: 3px;
+}
+
+/* ─── Setup Panel ────────────────────────────────── */
+.debate-setup-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.dsp-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 14px;
+  color: #FFD700;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.dsp-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dsp-topic-btn {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  border-radius: 8px;
+  color: rgba(255, 248, 220, 0.7);
+  padding: 10px 14px;
+  cursor: pointer;
+  font-family: 'Noto Serif', serif;
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.5;
+  transition: all 0.2s;
+}
+
+.dsp-topic-btn:hover, .dsp-topic-btn.active {
+  background: rgba(184, 134, 11, 0.12);
+  border-color: #B8860B;
+  color: #FFF8DC;
+  padding-left: 18px;
+}
+
+.dsp-topic-btn.active {
+  border-color: #FFD700;
+  background: rgba(255, 215, 0, 0.08);
+}
+
+.dsp-custom {
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dsp-custom label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: rgba(255, 215, 0, 0.6);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.dsp-custom input[type="checkbox"] {
+  accent-color: #FFD700;
+}
+
+.dsp-custom-input {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255, 153, 51, 0.3);
+  border-radius: 8px;
+  color: #FFF8DC;
+  padding: 10px 14px;
+  font-family: 'Noto Serif', serif;
+  font-size: 13px;
+  width: 100%;
+}
+
+.dsp-custom-input:focus {
+  outline: none;
+  border-color: #FF9933;
+}
+
+.dsp-begin-btn {
+  background: linear-gradient(135deg, #5c2000, #8b6914);
+  border: 1px solid #FFD700;
+  border-radius: 10px;
+  color: #FFD700;
+  padding: 14px 30px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s;
+  align-self: center;
+  text-shadow: 0 0 10px rgba(255,215,0,0.3);
+}
+
+.dsp-begin-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8b3a00, #b8860b);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+  transform: scale(1.02);
+}
+
+.dsp-begin-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── Conversation ───────────────────────────────── */
+.debate-conversation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dc-topic-display {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(184, 134, 11, 0.2);
+}
+
+.dct-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  color: rgba(255, 215, 0, 0.4);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.dct-topic {
+  font-family: 'Noto Serif', serif;
+  font-size: 14px;
+  color: rgba(255, 248, 220, 0.7);
+  font-style: italic;
+}
+
+.debate-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.debate-turn {
+  display: flex;
+  gap: 12px;
+  max-width: 80%;
+  animation: turnAppear 0.3s ease-out;
+}
+
+@keyframes turnAppear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.debate-turn.right {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.dt-avatar {
+  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--char-accent), color-mix(in srgb, var(--char-accent) 40%, #000));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+.dt-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.debate-turn.right .dt-content {
+  align-items: flex-end;
+}
+
+.dt-speaker {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--char-accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dt-sanskrit {
+  font-family: 'Noto Serif', serif;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--char-accent) 60%, rgba(255,248,220,0.3));
+  letter-spacing: 1px;
+  text-transform: none;
+}
+
+.dt-text {
+  background: color-mix(in srgb, var(--char-accent) 8%, rgba(0,0,0,0.3));
+  border: 1px solid color-mix(in srgb, var(--char-accent) 20%, transparent);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: 'Noto Serif', serif;
+  font-size: 14px;
+  color: rgba(255, 248, 220, 0.88);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.debate-turn.left .dt-text { border-top-left-radius: 4px; }
+.debate-turn.right .dt-text { border-top-right-radius: 4px; }
+
+.typing-cursor {
+  color: var(--char-accent);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── Done State ─────────────────────────────────── */
+.debate-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.dd-ornament {
+  color: rgba(184, 134, 11, 0.5);
+  letter-spacing: 12px;
+  font-size: 12px;
+}
+
+.debate-done p {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: rgba(255, 215, 0, 0.4);
+  letter-spacing: 2px;
+}
+
+.dd-restart-btn {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(184, 134, 11, 0.4);
+  border-radius: 8px;
+  color: rgba(255, 215, 0, 0.7);
+  padding: 8px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dd-restart-btn:hover {
+  border-color: #FFD700;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.08);
+}

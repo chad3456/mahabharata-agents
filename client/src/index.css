@@ -1,0 +1,62 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --saffron: #FF9933;
+  --gold: #FFD700;
+  --gold-dark: #B8860B;
+  --maroon: #800000;
+  --maroon-dark: #4a0000;
+  --cream: #FFF8DC;
+  --parchment: #F5E6C8;
+  --ink: #1a0a00;
+  --peacock-blue: #004080;
+  --peacock-green: #006060;
+  --lotus-pink: #E91E8C;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Noto Serif', Georgia, serif;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* Decorative divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  opacity: 0.5;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Lotus ornament */
+.lotus {
+  color: var(--gold);
+  font-size: 14px;
+}

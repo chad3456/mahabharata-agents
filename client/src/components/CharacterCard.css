@@ -1,0 +1,193 @@
+.character-card {
+  position: relative;
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--char-accent) 15%, #1a0800) 0%,
+    #1a0800 60%,
+    color-mix(in srgb, var(--char-accent) 8%, #0d0500) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--char-accent) 30%, transparent);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  padding: 20px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  overflow: hidden;
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 40px rgba(0,0,0,0.5),
+    0 0 20px color-mix(in srgb, var(--char-accent) 30%, transparent);
+  border-color: var(--char-accent);
+}
+
+.character-card:hover .char-avatar-glow {
+  opacity: 1;
+}
+
+/* ─── Top Border ─────────────────────────────────── */
+.char-top-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--char-accent) 30%,
+    color-mix(in srgb, var(--char-accent) 60%, #FFD700) 50%,
+    var(--char-accent) 70%,
+    transparent 100%
+  );
+}
+
+/* ─── Avatar ─────────────────────────────────────── */
+.char-avatar-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 4px;
+}
+
+.char-avatar-outer {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--char-accent), color-mix(in srgb, var(--char-accent) 50%, #000));
+  padding: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.char-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--char-accent) 25%, #1a0800),
+    #0d0500
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.char-emoji {
+  font-size: 36px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.char-avatar-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--char-accent) 30%, transparent) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 0;
+}
+
+/* ─── Name Block ─────────────────────────────────── */
+.char-name-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.char-sanskrit {
+  font-family: 'Noto Serif', serif;
+  font-size: 14px;
+  color: var(--char-accent);
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--char-accent) 50%, transparent);
+}
+
+.char-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 14px;
+  color: #FFF8DC;
+  letter-spacing: 2px;
+}
+
+.char-title {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  color: rgba(255, 248, 220, 0.5);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ─── Epithet ────────────────────────────────────── */
+.char-epithet {
+  font-family: 'Kalam', cursive;
+  font-size: 10px;
+  color: rgba(255, 215, 0, 0.5);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ─── Description ────────────────────────────────── */
+.char-desc {
+  font-family: 'Noto Serif', serif;
+  font-size: 11px;
+  color: rgba(255, 248, 220, 0.55);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ─── Talk Button ────────────────────────────────── */
+.char-talk-btn {
+  margin-top: auto;
+  padding: 8px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--char-accent) 20%, transparent);
+  width: 100%;
+}
+
+.char-talk-btn span {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--char-accent);
+  letter-spacing: 1px;
+}
+
+/* ─── Corner Ornaments ───────────────────────────── */
+.char-corner {
+  position: absolute;
+  font-size: 8px;
+  color: color-mix(in srgb, var(--char-accent) 40%, transparent);
+}
+.char-corner.tl { top: 8px; left: 8px; }
+.char-corner.tr { top: 8px; right: 8px; }
+
+/* Compact variant */
+.character-card.compact {
+  padding: 12px;
+  flex-direction: row;
+  text-align: left;
+  gap: 12px;
+}
+
+.compact .char-avatar-wrap {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.compact .char-avatar-outer {
+  width: 50px;
+  height: 50px;
+}
+
+.compact .char-emoji { font-size: 24px; }
+
+.compact .char-name-block { align-items: flex-start; }
+.compact .char-talk-btn { display: none; }
+.compact .char-top-border { display: none; }
+.compact .char-corner { display: none; }
